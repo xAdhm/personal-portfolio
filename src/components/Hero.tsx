@@ -36,7 +36,7 @@ export default function Hero() {
           {hero.lastName}
         </p>
 
-        <Portrait className="pointer-events-none absolute top-[33%] right-[2%] z-0 h-[42%] w-auto text-white md:top-auto md:right-[6%] md:bottom-[22%] md:h-[68%]" />
+        <Portrait className="pointer-events-none absolute top-[37%] right-[2%] z-0 h-[42%] w-auto text-white md:top-auto md:right-[6%] md:bottom-[22%] md:h-[68%]" />
 
         <div className="rise relative z-20 mt-[18vh] max-w-[30ch] [--d:500ms] md:mt-[30vh] md:max-w-[26ch]">
           <Wedge className="mb-4 h-[5px] w-16 text-white" />
