@@ -19,7 +19,6 @@ export type Project = {
   links?: ProjectLink[];
   screenshot?: { src: StaticImageData; alt: string };
   footnote?: string;
-  background: "ground" | "surface" | "accent";
 };
 
 export const projects: Project[] = [
@@ -41,7 +40,6 @@ export const projects: Project[] = [
       src: turaathShot,
       alt: "Turaath Books Arabic books catalog, with subject, author and price filters, a grid of books, and new arrivals and best sellers in the sidebar.",
     },
-    background: "ground",
   },
   {
     slug: "dawam",
@@ -62,7 +60,6 @@ export const projects: Project[] = [
       src: dawamShot,
       alt: "Dawam task view, with tasks grouped into General and Tech sections, an empty Tasks section, and a button to add a new section.",
     },
-    background: "surface",
   },
   {
     slug: "rise-and-shine",
@@ -78,7 +75,6 @@ export const projects: Project[] = [
     ],
     // No links yet: add { label: "Architecture diagram", ... } here once a diagram exists.
     footnote: "Built on test data, not live employee records.",
-    background: "accent",
   },
   {
     slug: "luqmah",
@@ -86,6 +82,5 @@ export const projects: Project[] = [
     qualifier: "in progress",
     hook: "Ingredient checking for Muslim shoppers.",
     body: "Scan a barcode, and the app flags ambiguous ingredients like gelatin and enzymes, then emails the manufacturer to ask whether they’re animal-derived. I’m building it with friends.",
-    background: "ground",
   },
 ];

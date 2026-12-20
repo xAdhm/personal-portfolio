@@ -1,72 +1,76 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Tokens. Every colour on the site resolves to one of these.
+   Tokens. Black, midnight blue and maroon, with white accents.
+   Maroon leans blue-red and the greys lean blue, so the warm and the
+   cool colours share one undertone.
    ------------------------------------------------------------------ */
 :root {
   color-scheme: dark;
 
-  --ground: #0b0d10;
-  --surface: #15181d;
-  --line: #2a2f37;
-  --line-hi: #3a4049;
-  --accent: #3d63ff;
-  --accent-hi: #5878ff;
-  --accent-deep: #2a49cc;
-  --text: #e6e9ee;
-  --muted: #8a929e;
-  --white: #ffffff;
-  --white-50: rgb(255 255 255 / 0.5);
-  --white-88: rgb(255 255 255 / 0.88);
+  --black: #050507;
+  --midnight: #0b1230;
+  --midnight-hi: #131c42;
+  --maroon: #6b0f1f;
+  --maroon-hi: #a3203a;
+  --maroon-deep: #2a0610;
+  --white: #eef0f4;
+  --muted: #8e93a6;
+  --dim: #5d6380;
+  --line: rgb(238 240 244 / 0.1);
 
-  --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-ground: var(--ground);
-  --color-surface: var(--surface);
-  --color-line: var(--line);
-  --color-line-hi: var(--line-hi);
-  --color-accent: var(--accent);
-  --color-accent-hi: var(--accent-hi);
-  --color-accent-deep: var(--accent-deep);
-  --color-text: var(--text);
-  --color-muted: var(--muted);
+  --color-black: var(--black);
+  --color-midnight: var(--midnight);
+  --color-midnight-hi: var(--midnight-hi);
+  --color-maroon: var(--maroon);
+  --color-maroon-hi: var(--maroon-hi);
+  --color-maroon-deep: var(--maroon-deep);
   --color-white: var(--white);
-  --color-white-50: var(--white-50);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-line: var(--line);
 
   --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-cut: var(--font-chakra), var(--font-archivo), sans-serif;
 
-  /* The site's single breakpoint. */
   --breakpoint-md: 860px;
 }
 
-/* ------------------------------------------------------------------
-   Base
-   ------------------------------------------------------------------ */
 @layer base {
   html {
-    background: var(--ground);
+    background: var(--black);
     -webkit-text-size-adjust: 100%;
-    scrollbar-color: var(--line-hi) var(--ground);
+    scroll-behavior: smooth;
+    scrollbar-color: var(--midnight-hi) var(--black);
   }
 
   body {
-    background: var(--ground);
-    color: var(--text);
+    background: var(--black);
+    color: var(--white);
     font-family: var(--font-sans);
-    font-size: 1.05rem;
+    font-size: 1rem;
     line-height: 1.6;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--accent);
+    background: var(--maroon-hi);
     color: var(--white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+  }
+
+  /* Clear the fixed nav when jumping to a section. */
+  [id] {
+    scroll-margin-top: 72px;
   }
 
   h1,
@@ -82,233 +86,316 @@
 }
 
 /* ------------------------------------------------------------------
-   Spacing and type scale
+   Type: Archivo at its widest for display, normal width for text.
    ------------------------------------------------------------------ */
-@utility pad-section {
-  padding: clamp(44px, 6vw, 80px) clamp(22px, 4vw, 56px);
+/* Display face everywhere: Chakra Petch, cut like the portrait's strokes. */
+@utility wide {
+  font-family: var(--font-cut);
 }
 
-@utility pad-band {
-  padding: clamp(26px, 3.5vw, 40px) clamp(22px, 4vw, 56px);
-}
-
-@utility pad-contact {
-  padding: clamp(56px, 8vw, 110px) clamp(22px, 4vw, 56px);
-}
-
-@utility type-hero-name {
-  font-size: clamp(3rem, 11.5vw, 8.4rem);
+@utility type-display {
+  font-family: var(--font-cut);
+  font-size: clamp(4.2rem, 17vw, 13rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.84;
-}
-
-@utility type-hero-pitch {
-  font-size: clamp(1.3rem, 2.9vw, 2.15rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.18;
-}
-
-@utility type-contact {
-  font-size: clamp(2.4rem, 8vw, 5.4rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-}
-
-@utility type-project-title {
-  font-size: clamp(2rem, 5.6vw, 3.7rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
-}
-
-@utility type-band {
-  font-size: clamp(1.5rem, 3.8vw, 2.4rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1;
-}
-
-@utility type-hook {
-  font-size: clamp(1.05rem, 2.1vw, 1.4rem);
-  font-weight: 400;
-  letter-spacing: normal;
-  line-height: 1.5;
-}
-
-@utility type-about {
-  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
-  font-weight: 400;
-  letter-spacing: -0.012em;
-  line-height: 1.45;
-}
-
-@utility type-role {
-  font-size: 1.3rem;
-  font-weight: 600;
   letter-spacing: -0.015em;
-  line-height: 1.2;
+  line-height: 0.8;
+  text-transform: uppercase;
 }
 
-@utility type-body {
-  font-size: 1.05rem;
-  font-weight: 400;
-  letter-spacing: normal;
-  line-height: 1.6;
+/* Header type: Chakra Petch's chamfered cuts echo the portrait's bevelled strokes. */
+@utility type-name {
+  font-family: var(--font-cut);
+  font-size: clamp(5.2rem, 17vw, 13.5rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 0.78;
+  text-transform: uppercase;
 }
 
-@utility type-chip {
-  font-size: 0.82rem;
-  font-weight: 400;
-  letter-spacing: normal;
+@utility type-cut {
+  font-family: var(--font-cut);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility type-h2 {
+  font-family: var(--font-cut);
+  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+@utility type-h3 {
+  font-family: var(--font-cut);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+@utility type-label {
+  font-family: var(--font-cut);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   line-height: 1;
+  text-transform: uppercase;
 }
 
-/* ------------------------------------------------------------------
-   Bullets: a 9px x 2px bar, centred on the first line of text.
-   ------------------------------------------------------------------ */
+/* Cut corners, matching the bevelled joins of the portrait. */
+@utility chamfer {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+@utility chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+/* Outlined text, like the ghost surname in the header. */
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(238 240 244 / 0.6);
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 48px);
+}
+
+@utility section-y {
+  padding-block: clamp(72px, 10vw, 140px);
+}
+
 @layer components {
-  .bar-list > li {
-    position: relative;
-    padding-left: 24px;
+  /* Hero panel: lit maroon with four faint columns. */
+  .hero-panel {
+    background:
+      linear-gradient(to right, rgb(238 240 244 / 0.07) 1px, transparent 1px) 0 0 / 25% 100%,
+      radial-gradient(110% 85% at 55% 35%, #8c1a2e 0%, var(--maroon) 45%, var(--maroon-deep) 100%);
   }
 
-  .bar-list > li::before {
+  .name-stroke {
+    -webkit-text-stroke: 2px var(--white);
+  }
+
+  .ghost-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(238 240 244 / 0.16);
+  }
+
+  /* Nav underline: a tapered wedge that grows from the left. */
+  .wedge-link {
+    position: relative;
+  }
+
+  .wedge-link::after {
     content: "";
     position: absolute;
     left: 0;
-    top: calc(0.8em - 1px);
-    width: 9px;
-    height: 2px;
-    background: var(--bar, var(--accent));
+    right: 0;
+    bottom: -7px;
+    height: 3px;
+    background: currentColor;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 350ms var(--ease-out);
   }
 
-  /* ----------------------------------------------------------------
-     Buttons: one mechanic everywhere.
-     ::after holds the rest fill, ::before holds the hover fill.
-     On hover/focus ::before grows up from the bottom while ::after
-     shrinks toward the top on the same curve, so the new colour
-     reads as a wipe even when both fills are opaque.
-     ---------------------------------------------------------------- */
-  .btn {
+  .wedge-link:hover::after,
+  .wedge-link:focus-visible::after,
+  .wedge-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .bullets > li {
     position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    display: inline-flex;
-    align-items: center;
-    padding: 11px 20px;
-    border: 1px solid var(--btn-border);
-    border-radius: 3px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--btn-fg);
-    text-decoration: none;
-    white-space: nowrap;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    transition:
-      color 220ms var(--ease-wipe),
-      border-color 220ms var(--ease-wipe),
-      transform 60ms linear;
+    padding-left: 22px;
   }
 
-  .btn::before,
-  .btn::after {
+  /* Bullet: a small tapered wedge, like the portrait's strokes. */
+  .bullets > li::before {
     content: "";
     position: absolute;
-    inset: 0;
-    transition: transform 220ms var(--ease-wipe);
+    left: 0;
+    top: 0.72em;
+    width: 10px;
+    height: 4px;
+    background: var(--maroon-hi);
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
   }
 
-  .btn::before {
-    z-index: -1;
-    background: var(--btn-fill);
-    transform: scaleY(0);
-    transform-origin: bottom;
+  /* Arrow button: label, then a square that swaps its arrow on hover. */
+  .arrow-btn {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 14px;
+    padding-left: 16px;
+    border-left: 2px solid var(--maroon-hi);
+    background: rgb(238 240 244 / 0.06);
+    color: var(--white);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    font-family: var(--font-cut);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 250ms var(--ease-out);
   }
 
-  .btn::after {
-    z-index: -2;
-    background: var(--btn-rest, transparent);
-    transform: scaleY(1);
-    transform-origin: top;
+  .arrow-btn:hover {
+    background: rgb(238 240 244 / 0.12);
   }
 
-  /* Not gated behind (hover: hover): touchscreen laptops report no hover
-     even with a mouse attached, which silently disabled the wipe. */
-  .btn:hover,
-  .btn:focus-visible {
-    color: var(--btn-fg-hover);
-    border-color: var(--btn-border-hover);
-  }
-  .btn:hover::before,
-  .btn:focus-visible::before {
-    transform: scaleY(1);
-  }
-  .btn:hover::after,
-  .btn:focus-visible::after {
-    transform: scaleY(0);
+  .arrow-btn > .label {
+    align-self: center;
+    padding-block: 12px;
   }
 
-  .btn:focus-visible {
-    outline: 2px solid var(--btn-ring);
-    outline-offset: 3px;
+  .arrow-sq {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    min-height: 40px;
+    overflow: hidden;
+    background: var(--maroon-hi);
+    color: var(--white);
   }
 
-  .btn:active {
-    transform: translateY(1px);
+  .arrow-sq svg {
+    grid-area: 1 / 1;
+    transition: transform 350ms var(--ease-out);
   }
 
-  /* Secondary on dark */
-  .btn[data-tone="dark"][data-variant="secondary"] {
-    --btn-fg: var(--text);
-    --btn-border: var(--line-hi);
-    --btn-fill: var(--text);
-    --btn-fg-hover: var(--ground);
-    --btn-border-hover: var(--text);
-    --btn-ring: var(--accent-hi);
+  .arrow-sq svg + svg {
+    transform: translate(-150%, 150%);
   }
 
-  /* Primary on dark */
-  .btn[data-tone="dark"][data-variant="primary"] {
-    --btn-fg: var(--white);
-    --btn-border: var(--accent);
-    --btn-rest: var(--accent);
-    --btn-fill: var(--accent-hi);
-    --btn-fg-hover: var(--white);
-    --btn-border-hover: var(--accent-hi);
-    --btn-ring: var(--accent-hi);
+  :is(a, button):hover > .arrow-sq svg:first-child,
+  :is(a, button):focus-visible > .arrow-sq svg:first-child {
+    transform: translate(150%, -150%);
   }
 
-  /* Secondary on blue */
-  .btn[data-tone="blue"][data-variant="secondary"] {
-    --btn-fg: var(--white);
-    --btn-border: var(--white-50);
-    --btn-fill: var(--white);
-    --btn-fg-hover: var(--accent-deep);
-    --btn-border-hover: var(--white);
-    --btn-ring: var(--white);
+  :is(a, button):hover > .arrow-sq svg + svg,
+  :is(a, button):focus-visible > .arrow-sq svg + svg {
+    transform: translate(0, 0);
   }
 
-  /* Primary on blue */
-  .btn[data-tone="blue"][data-variant="primary"] {
-    --btn-fg: var(--accent-deep);
-    --btn-border: var(--white);
-    --btn-rest: var(--white);
-    --btn-fill: var(--white-88);
-    --btn-fg-hover: var(--accent-deep);
-    --btn-border-hover: var(--white);
-    --btn-ring: var(--white);
+  .arrow-sq.light {
+    background: var(--white);
+    color: var(--black);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn,
-  .btn::before,
-  .btn::after {
-    transition: none;
+/* ------------------------------------------------------------------
+   Motion
+   ------------------------------------------------------------------ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes letter {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes ink {
+  from {
+    color: transparent;
+  }
+}
+
+@keyframes ghost {
+  from {
+    opacity: 0;
+    transform: translateY(-4%);
+  }
+}
+
+/* The headshot wakes from grey stone. */
+@keyframes awaken {
+  from {
+    opacity: 0;
+    filter: grayscale(1) blur(16px) brightness(0.6);
+    transform: translateY(4%) scale(1.03);
+  }
+}
+
+@keyframes stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes fill-in {
+  from {
+    fill-opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 900ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Each letter rises as an outline, then fills, like the portrait. */
+  .letter {
+    display: inline-block;
+    animation:
+      letter 1100ms var(--ease-out) both,
+      ink 700ms ease-out both;
+    animation-delay:
+      calc(200ms + var(--i) * 70ms),
+      calc(1500ms + var(--i) * 90ms);
+  }
+
+  .ghost-in {
+    animation: ghost 1600ms var(--ease-out) both;
+  }
+
+  .awaken {
+    animation: awaken 2200ms var(--ease-out) 300ms both;
+  }
+
+  /* The portrait draws itself stroke by stroke, then fills in. */
+  .draw path {
+    stroke-dasharray: 1;
+    animation:
+      stroke 1400ms var(--ease-out) both,
+      fill-in 700ms ease-out both;
+    animation-delay:
+      calc(400ms + var(--i) * 180ms),
+      calc(1200ms + var(--i) * 180ms);
+  }
+
+  .marquee {
+    animation: marquee 38s linear infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
   }
 }
