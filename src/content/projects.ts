@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import dawamShot from "@/assets/dawam.png";
+import luqmahShot from "@/assets/luqmah.png";
 import turaathShot from "@/assets/turaath-books.png";
 
 export type ProjectLink = {
@@ -17,7 +18,13 @@ export type Project = {
   body: string;
   bullets?: string[];
   links?: ProjectLink[];
-  screenshot?: { src: StaticImageData; alt: string };
+  screenshot?: {
+    src: StaticImageData;
+    alt: string;
+    position?: "center" | "left top";
+    /** Letterbox instead of crop, on this colour (the image's own background). */
+    contain?: string;
+  };
   footnote?: string;
 };
 
@@ -25,20 +32,22 @@ export const projects: Project[] = [
   {
     slug: "turaath-books",
     title: "Turaath Books",
-    hook: "A bookstore built end to end.",
-    stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "Supabase", "Stripe", "Resend"],
-    body: "An e-commerce site for an Islamic bookstore, with a filterable catalog of 395+ Arabic and English books and an admin dashboard for managing books and orders.",
+    hook: "An online Islamic bookstore for a New York bookseller.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Stripe", "Resend", "ShipStation API"],
+    body: "An e-commerce site selling 395 Arabic and English Islamic books across 14 subjects. Customers browse, search, keep a cart and wishlist, and pay by card or Zelle. An admin dashboard manages books, sales, referral codes, orders and refunds, announcements and store settings, on 11 API routes and 12 Postgres tables.",
     bullets: [
-      "Two ways to pay: Stripe checkout with Apple Pay and Google Pay, or a manual Zelle flow for customers who prefer a bank transfer.",
-      "Stripe webhooks confirm payments and update order status, and customers get confirmation emails.",
-      "Role-based admin and customer accounts, secured with Row-Level Security on every table.",
+      "Prices, stock and weights come from the database, never the browser. A signed Stripe webhook saves each card order exactly once and subtracts stock, and Zelle orders wait until an admin marks them paid.",
+      "Referral codes give buyers a discount and earn the code owner store credit, kept in an append-only ledger with a per-user lock so a balance can't be spent twice. Refunds take the matching credit back automatically.",
+      "Row-Level Security with admin and customer roles, admin API routes that verify the caller's token and role, and live UPS and FedEx shipping rates from ShipStation.",
     ],
     links: [
       { label: "Live site", href: "https://turaathbooks.com/", variant: "primary" },
     ],
     screenshot: {
       src: turaathShot,
-      alt: "Turaath Books Arabic books catalog, with subject, author and price filters, a grid of books, and new arrivals and best sellers in the sidebar.",
+      alt: "The Turaath Books Arabic books catalog in a browser, filtered to Aqidah, next to a phone showing the book page for Al-Itqan fi Ulum al-Quran with its price, stock and Add to cart button.",
+      position: "center",
+      contain: "#0b1230",
     },
   },
   {
@@ -80,7 +89,41 @@ export const projects: Project[] = [
     slug: "luqmah",
     title: "Luqmah",
     qualifier: "in progress",
-    hook: "Ingredient checking for Muslim shoppers.",
-    body: "Scan a barcode, and the app flags ambiguous ingredients like gelatin and enzymes, then emails the manufacturer to ask whether they’re animal-derived. I’m building it with friends.",
+    hook: "A halal food scanner for US shoppers.",
+    stack: [
+      "Java 17",
+      "Spring Boot 4",
+      "PostgreSQL (Supabase)",
+      "Supabase Auth",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Python FastAPI",
+      "Claude Haiku 5.5",
+      "Docker",
+      "Caddy",
+      "GitHub Actions",
+      "Resend",
+      "Open Food Facts API",
+    ],
+    body: "A barcode scanner that tells Muslim shoppers in the US whether a food product is Halal, Doubtful or Haram, based on a scholar-curated table of ingredient rules. It includes a REST API with 26 endpoints and an admin console where scholars and admins review manufacturer replies and run outreach.",
+    bullets: [
+      "A scan looks up the barcode on Open Food Facts and matches its ingredients against 42 scholar-curated rules to return Halal, Doubtful or Haram, with no AI on the scan path.",
+      "For Doubtful products, the backend drafts the exact question each flagged ingredient needs for the manufacturer, routes replies back through a signed Resend inbound webhook, and has Claude suggest a verdict that only applies after an admin or scholar approves it.",
+      "Supabase JWTs are verified against JWKS with issuer and audience checks, with User, Admin and Scholar roles, Row-Level Security on every table, and rate limits of 10 scans a day per guest device and 30 requests a minute per IP.",
+    ],
+    links: [
+      { label: "API", href: "https://github.com/luqmah-app/luqmah-backend", variant: "secondary" },
+      { label: "AI service", href: "https://github.com/luqmah-app/luqmah-ai", variant: "secondary" },
+      { label: "Website and admin", href: "https://github.com/luqmah-app/luqmah-web", variant: "secondary" },
+    ],
+    screenshot: {
+      src: luqmahShot,
+      alt: "The Luqmah app showing a Doubtful verdict for a granola bar, next to the admin review panel where a manufacturer’s reply, the AI’s suggested Halal verdict, and approve or reject buttons are shown.",
+      position: "center",
+      contain: "#0b1230",
+    },
+    footnote: "I built the backend, the AI service, the website and admin console, and the deployment. A teammate is building the Android app.",
   },
 ];

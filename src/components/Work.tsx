@@ -14,13 +14,18 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
       aria-labelledby={`${slug}-title`}
       className="reveal group grid gap-8 border-t border-line py-[clamp(40px,6vw,72px)] md:grid-cols-[1.15fr_1fr] md:gap-14"
     >
-      <div className={`chamfer relative overflow-hidden ${flip ? "md:order-2" : ""}`}>
+      <div
+        className={`chamfer relative overflow-hidden md:min-h-[380px] ${flip ? "md:order-2" : ""}`}
+        style={screenshot?.contain ? { backgroundColor: screenshot.contain } : undefined}
+      >
         {screenshot ? (
           <Image
             src={screenshot.src}
             alt={screenshot.alt}
             sizes="(min-width: 1280px) 640px, (min-width: 860px) 52vw, 100vw"
-            className="block aspect-[16/10] h-auto w-full object-cover object-left-top transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]"
+            quality={95}
+            style={{ objectPosition: screenshot.position ?? "left top" }}
+            className={`block aspect-[16/10] h-auto w-full md:absolute md:inset-0 md:aspect-auto md:h-full ${screenshot.contain ? "object-contain" : "object-cover"} transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]`}
           />
         ) : (
           <div className={`relative grid aspect-[16/10] place-items-center ${caseStudy ? "bg-maroon" : "bg-midnight"}`}>
@@ -76,6 +81,8 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
   );
 }
 
+const shown = work.slugs.flatMap((slug) => projects.filter((p) => p.slug === slug));
+
 export default function Work() {
   return (
     <section id="projects" aria-labelledby="work-title" className="shell section-y pt-0">
@@ -84,9 +91,9 @@ export default function Work() {
           <Pill>{work.pill}</Pill>
           <SplitHeading id="work-title" parts={work.heading} />
         </div>
-        <p className="text-[0.85rem] text-muted">({String(projects.length).padStart(2, "0")})</p>
+        <p className="text-[0.85rem] text-muted">({String(shown.length).padStart(2, "0")})</p>
       </div>
-      {projects.map((project, i) => (
+      {shown.map((project, i) => (
         <ProjectRow key={project.slug} project={project} flip={i % 2 === 1} />
       ))}
     </section>

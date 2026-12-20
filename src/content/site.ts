@@ -24,18 +24,31 @@ export const nav = [
 
 export const toolsLabel = ["Tools I", "build with"];
 
+export const tools = [
+  "Java",
+  "Spring Boot",
+  "PostgreSQL",
+  "Supabase",
+  "TypeScript",
+  "Next.js",
+  "React",
+  "Tailwind CSS",
+  "Docker",
+];
+
 export const about = {
   pill: "About me",
   heading: ["Whole systems,", "database to screen."],
   text: "I’m a Computer Science student at Queens College in New York City. I like building whole systems, from the database and API to the screen, and I care about getting the security details right. Outside of coursework I run the budget for Queens College’s Muslim Student Association.",
   stats: [
-    { project: "Turaath Books", value: "395+", label: "Arabic and English books in the catalog." },
+    { project: "Turaath Books", value: "395", label: "Arabic and English books in the catalog." },
     { project: "Dawam", value: "13", label: "Endpoints in the Spring Boot API." },
     { project: "Rise and Shine", value: "30", label: "Event types in the tamper-evident audit log." },
   ],
 };
 
-export const work = { pill: "Portfolio", heading: ["Selected", "projects."] };
+// Projects shown on the page, in this order. Other entries in projects.ts stay hidden.
+export const work = { pill: "Portfolio", heading: ["Selected", "projects."], slugs: ["luqmah", "turaath-books"] };
 
 export const experienceHeading = { pill: "Career", heading: ["Where I’ve", "worked."] };
 

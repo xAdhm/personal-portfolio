@@ -1,7 +1,4 @@
-import { projects } from "@/content/projects";
-import { toolsLabel } from "@/content/site";
-
-const tools = [...new Set(projects.flatMap((p) => p.stack ?? []))];
+import { tools, toolsLabel } from "@/content/site";
 
 export default function Tools() {
   return (
