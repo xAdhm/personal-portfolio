@@ -12,7 +12,7 @@ export const hero: {
   firstName: "Adham",
   lastName: "Mustafa",
   role: "Software engineer",
-  pitch: "Software engineer. I build things end to end, from the database to the screen.",
+  pitch: "Backend-focused software engineer. Building Luqmah, a food ingredient scanner.",
 };
 
 export const nav = [
@@ -38,12 +38,12 @@ export const tools = [
 
 export const about = {
   pill: "About me",
-  heading: ["Whole systems,", "database to screen."],
-  text: "I’m a Computer Science student at Queens College in New York City. I like building whole systems, from the database and API to the screen, and I care about getting the security details right. Outside of coursework I run the budget for Queens College’s Muslim Student Association.",
+  heading: ["Backend first,", "building Luqmah."],
+  text: "I’m a Computer Science student at Queens College, CUNY, in New York City, focused on backend engineering: APIs, databases and deployment. Right now I’m building Luqmah, a food ingredient scanner, where I built the Spring Boot API, the AI service, the website and the deployment. Before that I built Turaath Books, a live bookstore with Stripe and Zelle checkout, and the backend of an HR platform at Rise and Shine. I was also treasurer of a student organization on campus.",
   stats: [
+    { project: "Luqmah", value: "26", label: "Endpoints in the Spring Boot API." },
+    { project: "Luqmah", value: "42", label: "Curated ingredient rules behind every verdict." },
     { project: "Turaath Books", value: "395", label: "Arabic and English books in the catalog." },
-    { project: "Dawam", value: "13", label: "Endpoints in the Spring Boot API." },
-    { project: "Rise and Shine", value: "30", label: "Event types in the tamper-evident audit log." },
   ],
 };
 

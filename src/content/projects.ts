@@ -32,9 +32,9 @@ export const projects: Project[] = [
   {
     slug: "turaath-books",
     title: "Turaath Books",
-    hook: "An online Islamic bookstore for a New York bookseller.",
+    hook: "An online bookstore for a New York bookseller.",
     stack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Stripe", "Resend", "ShipStation API"],
-    body: "An e-commerce site selling 395 Arabic and English Islamic books across 14 subjects. Customers browse, search, keep a cart and wishlist, and pay by card or Zelle. An admin dashboard manages books, sales, referral codes, orders and refunds, announcements and store settings, on 11 API routes and 12 Postgres tables.",
+    body: "An e-commerce site selling 395 Arabic and English books across 14 subjects. Customers browse, search, keep a cart and wishlist, and pay by card or Zelle. An admin dashboard manages books, sales, referral codes, orders and refunds, announcements and store settings, on 11 API routes and 12 Postgres tables.",
     bullets: [
       "Prices, stock and weights come from the database, never the browser. A signed Stripe webhook saves each card order exactly once and subtracts stock, and Zelle orders wait until an admin marks them paid.",
       "Referral codes give buyers a discount and earn the code owner store credit, kept in an append-only ledger with a per-user lock so a balance can't be spent twice. Refunds take the matching credit back automatically.",
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     ],
     screenshot: {
       src: turaathShot,
-      alt: "The Turaath Books Arabic books catalog in a browser, filtered to Aqidah, next to a phone showing the book page for Al-Itqan fi Ulum al-Quran with its price, stock and Add to cart button.",
+      alt: "The Turaath Books Arabic books catalog in a browser, filtered by subject, next to a phone showing an Arabic book’s page with its price, stock and Add to cart button.",
       position: "center",
       contain: "#0b1230",
     },
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     slug: "luqmah",
     title: "Luqmah",
     qualifier: "in progress",
-    hook: "A halal food scanner for US shoppers.",
+    hook: "A food ingredient scanner for US shoppers.",
     stack: [
       "Java 17",
       "Spring Boot 4",
@@ -107,11 +107,11 @@ export const projects: Project[] = [
       "Resend",
       "Open Food Facts API",
     ],
-    body: "A barcode scanner that tells Muslim shoppers in the US whether a food product is Halal, Doubtful or Haram, based on a scholar-curated table of ingredient rules. It includes a REST API with 26 endpoints and an admin console where scholars and admins review manufacturer replies and run outreach.",
+    body: "A barcode scanner that tells shoppers in the US whether a food product meets their dietary rules, based on a curated table of ingredient rules. It includes a REST API with 26 endpoints and an admin console where reviewers check manufacturer replies and run outreach.",
     bullets: [
-      "A scan looks up the barcode on Open Food Facts and matches its ingredients against 42 scholar-curated rules to return Halal, Doubtful or Haram, with no AI on the scan path.",
-      "For Doubtful products, the backend drafts the exact question each flagged ingredient needs for the manufacturer, routes replies back through a signed Resend inbound webhook, and has Claude suggest a verdict that only applies after an admin or scholar approves it.",
-      "Supabase JWTs are verified against JWKS with issuer and audience checks, with User, Admin and Scholar roles, Row-Level Security on every table, and rate limits of 10 scans a day per guest device and 30 requests a minute per IP.",
+      "A scan looks up the barcode on Open Food Facts and matches its ingredients against 42 curated rules to return a three-level verdict, with no AI on the scan path.",
+      "For uncertain products, the backend drafts the exact question each flagged ingredient needs for the manufacturer, routes replies back through a signed Resend inbound webhook, and has Claude suggest a verdict that only applies after a reviewer approves it.",
+      "Supabase JWTs are verified against JWKS with issuer and audience checks, with user, admin and reviewer roles, Row-Level Security on every table, and rate limits of 10 scans a day per guest device and 30 requests a minute per IP.",
     ],
     links: [
       { label: "API", href: "https://github.com/luqmah-app/luqmah-backend", variant: "secondary" },
@@ -120,7 +120,7 @@ export const projects: Project[] = [
     ],
     screenshot: {
       src: luqmahShot,
-      alt: "The Luqmah app showing a Doubtful verdict for a granola bar, next to the admin review panel where a manufacturer’s reply, the AI’s suggested Halal verdict, and approve or reject buttons are shown.",
+      alt: "The Luqmah app showing an uncertain verdict for a granola bar, next to the admin review panel with a manufacturer’s reply, the AI’s suggested verdict, and approve or reject buttons.",
       position: "center",
       contain: "#0b1230",
     },
